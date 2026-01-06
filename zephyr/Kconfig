@@ -1,0 +1,3 @@
+config JTAG_ASD
+    default n
+    bool "use devfs driver"
