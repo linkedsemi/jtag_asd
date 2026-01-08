@@ -78,7 +78,7 @@ typedef unsigned long long __u64;
 #define DIV_ROUND_UP(n, d) (((n) + (d)-1) / (d))
 #define BITS_PER_BYTE 8
 #ifndef APB_FREQ
-#define APB_FREQ 24740000
+#define APB_FREQ 1000000
 #endif
 
 typedef enum

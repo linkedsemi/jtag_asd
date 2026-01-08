@@ -128,7 +128,7 @@ STATUS JTAG_initialize(JTAG_Handler* state, bool sw_mode)
 #ifdef JTAG_LEGACY_DRIVER
     state->JTAG_driver_handle = open("/dev/jtag", O_RDWR);
 #else
-    state->JTAG_driver_handle = open("/dev/jtag0", O_RDWR);
+    state->JTAG_driver_handle = open("/dev/jtag1", O_RDWR);
 #endif
     if (state->JTAG_driver_handle == -1)
     {
@@ -427,8 +427,7 @@ STATUS JTAG_shift_hw(JTAG_Handler* state, unsigned int number_of_bits,
 
     if (output != NULL)
     {
-        if (memcpy_s(output, output_bytes, input,
-                     DIV_ROUND_UP(number_of_bits, BITS_PER_BYTE)))
+        if (memcpy_s(output, output_bytes, input, input_bytes))
         {
             ASD_log(ASD_LogLevel_Error, stream, option,
                     "memcpy_s: input to output copy buffer failed.");
